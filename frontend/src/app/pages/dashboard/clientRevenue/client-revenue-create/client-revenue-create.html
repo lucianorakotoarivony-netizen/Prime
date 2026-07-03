@@ -1,0 +1,76 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h3 class="mb-0">Nouveau chiffre d'affaires</h3>
+        </div>
+
+        <div class="card-body">
+
+          <!-- ========== BANDEAU D'ERREUR UNIFIÉ ========== -->
+          @if (errorService.api.status()) {
+            <div class="alert alert-danger d-flex align-items-center gap-2 mb-4" role="alert">
+              <span>⚠️</span>
+              <span>{{ errorService.api.message() }}</span>
+              <button type="button" class="btn-close ms-auto" aria-label="Fermer" (click)="errorService.clearError(errorService.category.api)"></button>
+            </div>
+          }
+
+          <form [formGroup]="clientRevenueService.builder.clientRevenueForm" (ngSubmit)="onSubmit()">
+            
+            <!-- ========== SÉLECTION DU CONTRAT ========== -->
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label for="contractId" class="form-label">Contrat (ID)</label>
+                <select id="contractId" class="form-select" formControlName="contractId" (change)="onIdAssigned()">
+                  <option value="" disabled selected>Sélectionnez un contrat</option>
+                  @for(contractId of clientRevenueService.builder.contractIds(); track contractId) {
+                    <option [value]="contractId">{{ contractId }}</option>
+                  }
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label for="clientName" class="form-label">Client</label>
+                <select id="clientName" class="form-select" formControlName="clientName" (change)="onClientNameAssigned()">
+                  <option value="" disabled selected>Sélectionnez un client</option>
+                  @for(clientName of clientRevenueService.builder.clientNames(); track clientName) {
+                    <option [value]="clientName">{{ clientName }}</option>
+                  }
+                </select>
+              </div>
+            </div>
+
+            <!-- ========== DÉTAIL DU CA ========== -->
+            <legend class="h5 mb-3">Détail du chiffre d'affaires</legend>
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label for="caHt" class="form-label">CA HT (€)</label>
+                <input id="caHt" type="number" class="form-control" formControlName="caHt" step="0.01" min="0" placeholder="Ex: 70000.00" />
+              </div>
+
+              <div class="col-md-6">
+                <label for="caWeb" class="form-label">CA Web (€)</label>
+                <input id="caWeb" type="number" class="form-control" formControlName="caWeb" step="0.01" min="0" placeholder="Ex: 1200.00" />
+              </div>
+            </div>
+
+            <!-- ========== BOUTONS ========== -->
+            <div class="d-flex justify-content-between">
+              <button type="button" class="btn btn-outline-secondary" [routerLink]="['/dashboard/clientrevenue']">
+                Annuler
+              </button>
+              <button type="submit" class="btn btn-success" [disabled]="clientRevenueService.builder.clientRevenueForm.invalid">
+                Créer le CA
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

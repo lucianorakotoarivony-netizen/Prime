@@ -1,0 +1,78 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Chiffres d'affaires</h2>
+    <button class="btn btn-primary" routerLink="create">
+      Nouveau CA
+    </button>
+  </div>
+
+  <!-- ========== BANDEAU D'ERREUR D'ACTION ========== -->
+  @if (errorService.action.status()) {
+    <div class="alert alert-danger d-flex align-items-center gap-2 mb-4" role="alert">
+      <span>⚠️</span>
+      <span>{{ errorService.action.message() }}</span>
+      <button type="button" class="btn-close ms-auto" aria-label="Fermer" (click)="errorService.clearError(errorService.category.action)"></button>
+    </div>
+  }
+
+  @if (clientRevenueService.load.clientRevenueList().length === 0) {
+    <div class="alert-info">
+      Aucun chiffre d'affaires trouvé.
+    </div>
+  }
+
+  @if (clientRevenueService.load.clientRevenueList().length > 0) {
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th scope="col">Client</th>
+            <th scope="col">Contrat</th>
+            <th scope="col">CA HT</th>
+            <th scope="col">CA Web</th>
+            <th scope="col">Créé par</th>
+            <th scope="col" class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (revenue of clientRevenueService.load.clientRevenueList(); track revenue.id) {
+            <tr>
+              <td>{{ revenue.clientName }}</td>
+              <td>#{{ revenue.contractId }}</td>
+              <td>{{ revenue.caHt | number:'1.2-2' }} €</td>
+              <td>{{ revenue.caWeb | number:'1.2-2' }} €</td>
+              <td>{{ revenue.createdBy }}</td>
+              <td class="text-end">
+                <div class="btn-group btn-group-sm">
+                  <button 
+                    class="btn btn-outline-secondary"
+                    [routerLink]="['/dashboard/clientrevenue', revenue.id, 'update']"
+                    title="Modifier">
+                    Modifier
+                  </button>
+                  @if(revenue.isActive){
+                    <button 
+                      class="btn btn-outline-danger"
+                      (click)="onDelete(revenue.id, revenue.clientName)"
+                      title="Supprimer le revenu">
+                      Supprimer
+                    </button>
+                  }@else if(!revenue.isActive && clientRevenueService.userRole() === "MANAGER"){
+                    <button 
+                      class="btn btn-outline-success"
+                      (click)="onRestore(revenue.id, revenue.clientName)"
+                      title="Restaurer le revenu">
+                      Restaurer
+                    </button>
+                  }@else{
+
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

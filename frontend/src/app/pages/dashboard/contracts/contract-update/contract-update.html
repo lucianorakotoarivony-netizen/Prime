@@ -1,0 +1,181 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h3 class="mb-0">Modifier le contrat</h3>
+        </div>
+
+        <div class="card-body">
+
+          <!-- ========== BANDEAU D'ERREUR ========== -->
+          @if (error.action.status()) {
+            <div class="alert alert-danger d-flex align-items-center gap-2 mb-4" role="alert">
+              <span>⚠️</span>
+              <span>{{ error.action.message() }}</span>
+              <button
+                type="button"
+                class="btn-close ms-auto"
+                aria-label="Fermer">
+              </button>
+            </div>
+          }
+
+          <form [formGroup]="contractService.builder.contractForm" (ngSubmit)="onSubmit()">
+
+            <!-- Client -->
+            <div class="mb-3">
+              <label for="clientName" class="form-label">Nom du client</label>
+              <input
+                id="clientName"
+                type="text"
+                class="form-control"
+                formControlName="clientName"
+                placeholder="Client 1"
+              />
+            </div>
+
+            <!-- Date -->
+            <div class="mb-3">
+              <label for="contractDate" class="form-label">Date du contrat</label>
+              <input
+                id="contractDate"
+                type="date"
+                class="form-control"
+                formControlName="contractDate"
+              />
+            </div>
+
+            <!-- Seuils -->
+            <fieldset class="mb-4">
+              <legend class="h5">Catégorie 1 – Seuils (€)</legend>
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <label for="threshold1" class="form-label">Seuil 1</label>
+                  <input
+                    id="threshold1"
+                    type="number"
+                    class="form-control"
+                    formControlName="cat1Threshold1"
+                    step="0.01"
+                    min="0"
+                  />
+                </div>
+                <div class="col-md-4">
+                  <label for="threshold2" class="form-label">Seuil 2</label>
+                  <input
+                    id="threshold2"
+                    type="number"
+                    class="form-control"
+                    formControlName="cat1Threshold2"
+                    step="0.01"
+                    min="0"
+                  />
+                </div>
+                <div class="col-md-4">
+                  <label for="threshold3" class="form-label">Seuil 3</label>
+                  <input
+                    id="threshold3"
+                    type="number"
+                    class="form-control"
+                    formControlName="cat1Threshold3"
+                    step="0.01"
+                    min="0"
+                  />
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Taux -->
+            <fieldset class="mb-4">
+              <legend class="h5">Catégorie 1 – Taux (%)</legend>
+              <div class="row g-3">
+                <div class="col-md-3">
+                  <label for="rate1" class="form-label">Taux 1</label>
+                  <input
+                    id="rate1"
+                    type="number"
+                    class="form-control"
+                    formControlName="cat1Rate1"
+                    step="0.01"
+                    min="0"
+                  />
+                </div>
+                <div class="col-md-3">
+                  <label for="rate2" class="form-label">Taux 2</label>
+                  <input
+                    id="rate2"
+                    type="number"
+                    class="form-control"
+                    formControlName="cat1Rate2"
+                    step="0.01"
+                    min="0"
+                  />
+                </div>
+                <div class="col-md-3">
+                  <label for="rate3" class="form-label">Taux 3</label>
+                  <input
+                    id="rate3"
+                    type="number"
+                    class="form-control"
+                    formControlName="cat1Rate3"
+                    step="0.01"
+                    min="0"
+                  />
+                </div>
+                <div class="col-md-3">
+                  <label for="rate4" class="form-label">Taux 4</label>
+                  <input
+                    id="rate4"
+                    type="number"
+                    class="form-control"
+                    formControlName="cat1Rate4"
+                    step="0.01"
+                    min="0"
+                  />
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Bonus Web -->
+            <fieldset class="mb-4">
+              <legend class="h5">Catégorie 2 – Bonus Web (%)</legend>
+              <div class="row">
+                <div class="col-md-4">
+                  <label for="cat2Rate" class="form-label">Taux bonus Web</label>
+                  <input
+                    id="cat2Rate"
+                    type="number"
+                    class="form-control"
+                    formControlName="cat2Rate"
+                    step="0.01"
+                    min="0"
+                  />
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Boutons -->
+            <div class="d-flex justify-content-between">
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                [routerLink]="">
+                Annuler
+              </button>
+              <button
+                type="submit"
+                class="btn btn-success"
+                [disabled]="contractService.builder.contractForm.invalid">
+                Enregistrer le contrat
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

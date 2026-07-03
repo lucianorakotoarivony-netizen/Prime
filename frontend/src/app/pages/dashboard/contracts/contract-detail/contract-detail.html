@@ -1,0 +1,210 @@
+<div class="detail-wrapper">
+  <!-- Barre de navigation -->
+  <div class="top-nav-bar">
+    <div class="left-nav">
+      <button class="back-btn" (click)="goBack()">
+        <span class="icon">←</span> Retour aux contrats
+      </button>
+      <div class="arrow-nav">
+        @if (prev(); as prev) {
+          <a [routerLink]="['/dashboard/contract', prev.id]" class="arrow-btn" title="Précédent">‹</a>
+        }
+        @if (next(); as next) {
+          <a [routerLink]="['/dashboard/contract', next.id]" class="arrow-btn" title="Suivant">›</a>
+        }
+      </div>
+    </div>
+    <span class="nav-count">{{ (currentIndex()) + 1 }} / {{ listData().length }}</span>
+  </div>
+
+  @if (detailData(); as contract) {
+    <div class="detail-card">
+      <div class="detail-content">
+
+        <!-- En-tête -->
+        <div class="header-section">
+          <h1>{{ contract.clientName }}</h1>
+          <div class="badges">
+            @if (contract.isActive) {
+              <span class="badge active">Actif</span>
+            } @else {
+              <span class="badge inactive">Inactif</span>
+            }
+            <span class="badge contract-id">Contrat #{{ contract.id }}</span>
+          </div>
+        </div>
+
+        <!-- Informations générales -->
+        <div class="content-section">
+          <h3>Informations générales</h3>
+          <div class="meta-section">
+            <div class="meta-item">
+              <span class="meta-label">Date du contrat</span>
+              <span class="meta-value">{{ contract.contractDate | date:'dd/MM/yyyy' }}</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Créé par</span>
+              <span class="meta-value">{{ contract.createdBy }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Conditions négociées -->
+        <div class="content-section">
+          <h3>Conditions négociées</h3>
+
+          <!-- Catégorie 1 -->
+          <h4>Catégorie 1</h4>
+          <ul class="conditions-list">
+            <li>
+              <strong>Condition 1 :</strong>
+              Si CA HT &lt; {{ contract.cat1Threshold1 }}
+              → {{ contract.cat1Rate1 }}% du CA HT
+            </li>
+            <li>
+              <strong>Condition 2 :</strong>
+              Si CA HT entre {{ contract.cat1Threshold1 }}
+              et {{ contract.cat1Threshold2 }}
+              → {{ contract.cat1Rate2 }}% du CA HT
+            </li>
+            <li>
+              <strong>Condition 3 :</strong>
+              Si CA HT entre {{ contract.cat1Threshold2 }}
+              et {{ contract.cat1Threshold3 }}
+              → {{ contract.cat1Rate3 }}% du CA HT
+            </li>
+            <li>
+              <strong>Condition 4 :</strong>
+              Si CA HT &gt; {{ contract.cat1Threshold3 }}
+              → {{ contract.cat1Rate4 }}% du CA HT
+            </li>
+          </ul>
+
+          <!-- Catégorie 2 -->
+          <h4>Catégorie 2</h4>
+          <ul class="conditions-list">
+            <li>
+              Si au moins la condition 2 de la catégorie 1 est remplie
+              → {{ contract.cat2Rate }}% du CA WEB
+            </li>
+          </ul>
+        </div>
+
+        <!-- Section des Chiffres d'Affaires et Primes associées -->
+        <div class="content-section">
+          <h3>Chiffres d'affaires & Primes</h3>
+
+          @if (clientRevenueService.load.clientRevenueList().length === 0) {
+            <div class="empty-state">
+              Aucun chiffre d'affaires trouvé.
+            </div>
+          }
+
+          @if (clientRevenueService.load.clientRevenueList().length > 0) {
+            <div class="revenue-cards-container">
+              @for (revenue of clientRevenueService.load.clientRevenueList(); track revenue.id) {
+                @if (revenue.contractId === contract.id){
+                <!-- Cadre regroupant le CA et sa Prime -->
+                <div class="revenue-card">
+                  
+                  <!-- Bloc CA (Chiffre d'affaires) -->
+                  <div class="revenue-header">
+                    <div class="revenue-title">
+                      <strong>{{ revenue.clientName }}</strong>
+                      <span class="text-muted">Contrat #{{ revenue.contractId }}</span>
+                    </div>
+                    <div class="revenue-meta">
+                      <div class="meta-inline"><span>CA HT:</span> <strong>{{ revenue.caHt | number:'1.2-2' }} €</strong></div>
+                      <div class="meta-inline"><span>CA Web:</span> <strong>{{ revenue.caWeb | number:'1.2-2' }} €</strong></div>
+                    </div>
+                    
+                    <div class="revenue-actions">
+                      <button 
+                        class="action-icon-btn edit"
+                        [routerLink]="['/dashboard/clientrevenue', revenue.id, 'update']"
+                        title="Modifier">
+                        ✏️
+                      </button>
+                      @if(revenue.isActive){
+                        <button 
+                          class="action-icon-btn delete"
+                          (click)="clientRevenueOnDelete(revenue.id, revenue.clientName)"
+                          title="Supprimer">
+                          🗑️
+                        </button>
+                      }@else if(!revenue.isActive && clientRevenueService.userRole() === "MANAGER"){
+                        <button 
+                          class="action-icon-btn restore"
+                          (click)="clientRevenueOnRestore(revenue.id, revenue.clientName)"
+                          title="Restaurer">
+                          🔄
+                        </button>
+                      }
+                    </div>
+                  </div>
+
+                  <!-- Bloc Prime associée intégré au cadre -->
+                  @if (primeService.load.primeList().find(p => p.clientRevenueId === revenue.id); as prime) {
+                    <div class="revenue-prime-details">
+                      <div class="prime-item">
+                        <span class="prime-label">Catégorie 1</span>
+                        <span class="prime-val">{{ prime.primeCat1 | number:'1.2-2' }} €</span>
+                      </div>
+                      <div class="prime-item">
+                        <span class="prime-label">Catégorie 2</span>
+                        <span class="prime-val">{{ prime.primeCat2 | number:'1.2-2' }} €</span>
+                      </div>
+                      <div class="prime-item total">
+                        <span class="prime-label">Prime Totale</span>
+                        <span class="prime-valHighlight">{{ prime.totalPrime | number:'1.2-2' }} €</span>
+                      </div>
+                    </div>
+                  }
+                </div>
+              }
+            }
+            </div>
+          }
+        </div>
+        <!-- Actions globales du contrat -->
+        <div class="actions-section">
+          @if (errorService.action.status()) {
+            <div class="error-message">{{ errorService.action.message() }}</div>
+          }
+          <div class="actions-buttons">
+            <button 
+              class="back-btn"
+              [routerLink]="['/dashboard/contract/', contract.id, 'update']"
+              title="Modifier le contrat">
+              Modifier le contrat
+            </button>
+            @if(contract.isActive){
+              <button 
+                class="delete-btn"
+                (click)="onDelete(contract.id, contract.clientName)"
+                title="Supprimer le contrat">
+                Supprimer le contrat
+              </button>
+            }@else if(!contract.isActive && contractService.userRole() === "MANAGER"){
+               <button 
+                class="create-btn"
+                (click)="onRestore(contract.id, contract.clientName)"
+                title="Restaurer le contrat">
+                Restaurer le contrat
+              </button>
+            }
+            <button
+              class="create-btn" 
+              [routerLink]="['/dashboard/contract/clientrevenue/create', contract.id]"
+              title="Créer un CA pour le contrat">
+              Créer un CA
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  } @else if (errorService.fetch.status()) {
+    <div class="error-message">{{ errorService.action.message() }}</div>
+  }
+</div>

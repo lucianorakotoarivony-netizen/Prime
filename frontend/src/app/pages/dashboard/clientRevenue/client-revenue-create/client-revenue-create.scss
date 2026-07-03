@@ -1,0 +1,179 @@
+/* ========== FOND GÉNÉRAL ========== */
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 2rem 0;
+}
+
+/* ========== CARTE PRINCIPALE ========== */
+.card {
+  border: none;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+  }
+
+  .card-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    padding: 1.5rem 2rem;
+
+    h3 {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 1.5rem;
+      margin: 0;
+    }
+  }
+
+  .card-body {
+    padding: 2.5rem;
+  }
+}
+
+/* ========== TITRES DE SECTION ========== */
+legend.h5 {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #4a5568;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+/* ========== LABELS ========== */
+.form-label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #718096;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.4rem;
+}
+
+/* ========== CHAMPS INPUT ========== */
+.form-control,
+.form-select {
+  border: 2px solid #e2e8f0;
+  border-radius: 0.75rem;
+  padding: 0.65rem 1rem;
+  font-size: 0.95rem;
+  transition: all 0.25s ease;
+  background: #f8fafc;
+  color: #2d3748;
+
+  &:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+    background: #fff;
+    outline: none;
+  }
+
+  &::placeholder {
+    color: #a0aec0;
+    font-style: italic;
+  }
+
+  /* Style spécial pour l'input number */
+  &[type="number"] {
+    // Standard
+    appearance: textfield;
+    // Firefox
+    -moz-appearance: textfield;
+    
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      opacity: 0.5;
+      height: 2rem;
+    }
+  }
+}
+
+/* ========== BOUTONS ========== */
+.btn {
+  border-radius: 0.75rem;
+  padding: 0.65rem 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all 0.25s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+  border: none;
+
+  &:hover {
+    background: linear-gradient(135deg, #38a169 0%, #2f855a 100%);
+  }
+
+  &:disabled {
+    background: #cbd5e0;
+    color: #a0aec0;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.btn-outline-secondary {
+  border: 2px solid #cbd5e0;
+  color: #4a5568;
+
+  &:hover {
+    background: #edf2f7;
+    border-color: #a0aec0;
+    color: #2d3748;
+  }
+}
+
+/* ========== ALERTE ========== */
+.alert {
+  border: none;
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  font-weight: 500;
+  background: #fed7d7;
+  color: #c53030;
+
+  .btn-close {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: #c53030;
+    opacity: 0.6;
+    cursor: pointer;
+    transition: opacity 0.2s;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .card-body {
+    padding: 1.5rem;
+  }
+
+  .row.g-3 > [class*="col-"] {
+    margin-bottom: 0.5rem;
+  }
+}

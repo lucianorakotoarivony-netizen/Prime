@@ -1,0 +1,33 @@
+
+<div class="dashboard">
+  
+  <aside class="sidebar">
+    <div class="actions-bar">
+  <a routerLink="register" class="btn-secondary">👤 Créer un compte</a>
+</div>
+    <div class="sidebar-header">
+      <h2 class="logo">Calcul de Prime</h2>
+    </div>
+    <nav>
+      <ul>
+        <li><a routerLink="contract">📋 Contrats</a></li>
+        <li><a routerLink="clientrevenue">💰 Revenues clients</a></li>
+      </ul>
+    </nav>
+
+    <div class="user-section">
+      <div class="user-badge">
+        <div class="user-avatar">👤</div>
+        <div class="user-info">
+          <span class="user-name">{{ currentUsername() }}</span>
+          <span class="user-role">{{ currentUserRole() | userRole }}</span>
+        </div>
+      </div>
+      <button class="logout-btn" (click)="auth.logout()">Se déconnecter</button>
+    </div>
+  </aside>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
