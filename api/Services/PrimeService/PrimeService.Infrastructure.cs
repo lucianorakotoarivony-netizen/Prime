@@ -40,6 +40,7 @@ public partial class PrimeService
             TotalPrime = 0
         };
     }
+
     override public void AbleToCreate(CreatePrimeDto dto)
     {
         throw new NotImplementedException();

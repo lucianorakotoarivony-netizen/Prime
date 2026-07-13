@@ -1,7 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { ErrorService } from '../../../../helper/error-service';
+import { ErrorService } from '../../../../services/error-service';
 import { ContractService } from '../services/contract-service';
 import { ContractResponse } from '../../../../models/site.models';
 

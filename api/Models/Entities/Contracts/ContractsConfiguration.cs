@@ -1,6 +1,5 @@
 
 using api.Data.ModelConfigurator;
-using api.Models.Entities.Contracts;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 

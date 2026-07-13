@@ -2,14 +2,13 @@ import { Component, inject, OnInit } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { ClientRevenueService } from '../services/client-revenue';
-import { ContractResponse, CreateClientRevenue } from '../../../../models/site.models';
+import { ClientRevenueResponse, ContractResponse, CreateClientRevenue } from '../../../../models/site.models';
 import { ContractService } from '../../contracts/services/contract-service';
-import { ErrorService } from '../../../../helper/error-service';
-
-const CLIENT_REVENUE_FORM ={
-    contractId: 'contractId',
-    clientName: 'clientName',
-} as const
+import { ErrorService } from '../../../../services/error-service';
+import { ErrorMessage } from '../../../../constants/ErrorMessage';
+import { ExtractorService } from '../../../../services/extractor-service';
+import { CLIENT_REVENUE_FORM } from '../../../../constants/client-revenue.form';
+import { CONTRACT_FORM } from '../../../../constants/contract.form';
 
 @Component({
   selector: 'app-client-revenue-create',
@@ -21,6 +20,7 @@ export class ClientRevenueCreate implements OnInit{
   clientRevenueService: ClientRevenueService = inject(ClientRevenueService);
   contractService: ContractService = inject(ContractService);
   errorService: ErrorService = inject(ErrorService);
+  extractorService: ExtractorService = inject(ExtractorService);
 
   onSubmit(): void {
     this.errorService.clearError(this.errorService.category.api);
@@ -28,24 +28,34 @@ export class ClientRevenueCreate implements OnInit{
     const formValue: CreateClientRevenue & {clientName: string | undefined} = 
       this.clientRevenueService.builder.clientRevenueForm.getRawValue();
     const {[CLIENT_REVENUE_FORM.clientName]:_, ... dto}: CreateClientRevenue & {clientName: string | undefined} = formValue;
-    const contractId: number = 
-      this.clientRevenueService.builder.clientRevenueForm.get(CLIENT_REVENUE_FORM.contractId)?.value;
+    const contractId: number = this.extractorService.extractFieldValueFromForm
+                              (this.clientRevenueService.builder.clientRevenueForm,
+                              this.clientRevenueService.load.clientRevenueList(),
+                              "contractId",
+                              this.errorService.category.create,
+                              ErrorMessage.nullOrUndefined
+                              );
     this.clientRevenueService
-      .coordinator.createRevenueAndPrime(dto, contractId).subscribe(); 
+      .coordinator.createRevenueAndPrime(dto, contractId).subscribe();
   };
 
   onIdAssigned(): void{
-    const contractId: number = this.clientRevenueService
-                                    .builder
-                                    .clientRevenueForm
-                                    .get(CLIENT_REVENUE_FORM.contractId)?.value;
-
-    const clientName: string | undefined = this.contractService
-                                                .load
-                                                .contractList()
-                                                .find((c:ContractResponse): boolean =>
-                                                  c.id === Number(contractId) && c.isActive === true)
-                                                ?.clientName;
+    const contractId: number = this.extractorService.extractFieldValueFromForm
+                              (this.clientRevenueService.builder.clientRevenueForm,
+                              this.clientRevenueService.load.clientRevenueList(),
+                              "contractId",
+                              this.errorService.category.create,
+                              ErrorMessage.nullOrUndefined
+                              );
+        
+    const clientName: string = this.extractorService
+                          .extractValueFromList
+                          <ContractResponse, typeof CLIENT_REVENUE_FORM.clientName>
+                          (this.contractService.load.contractList(),
+                          CLIENT_REVENUE_FORM.clientName,
+                          (c: ContractResponse): boolean => c.id === contractId && c.isActive === true,
+                          this.errorService.category.create,
+                          ErrorMessage.nullOrUndefined);
 
     this.clientRevenueService
       .builder
@@ -54,19 +64,22 @@ export class ClientRevenueCreate implements OnInit{
       ?.setValue(clientName);
   };
 
-  onClientNameAssigned(){
-    const clientName: string = this.clientRevenueService
-                                  .builder
-                                  .clientRevenueForm
-                                  .get(CLIENT_REVENUE_FORM.clientName)
-                                  ?.value;
+  onClientNameAssigned(): void {
+    const clientName: string = this.extractorService
+                          .extractValueFromList
+                          <ContractResponse, typeof CLIENT_REVENUE_FORM.clientName>
+                          (this.contractService.load.contractList(),
+                          CLIENT_REVENUE_FORM.clientName,
+                          (c: ContractResponse): boolean => c.id === contractId && c.isActive === true,
+                          this.errorService.category.create,
+                          ErrorMessage.nullOrUndefined);
 
-    const contractId: number | undefined = this.contractService
-                                            .load
-                                            .contractList()
-                                            .find((c:ContractResponse): boolean => 
-                                              c.clientName === clientName && c.isActive === true)
-                                            ?.id;
+    const contractId: number = this.extractorService.extractValueFromList
+                                  (this.contractService.load.contractList(),
+                                  "id",
+                                  (c: ContractResponse): boolean => c.clientName === clientName && c.isActive === true,
+                                  this.errorService.category.create,
+                                  ErrorMessage.nullOrUndefined);
     this.clientRevenueService
       .builder
       .clientRevenueForm
@@ -78,5 +91,5 @@ export class ClientRevenueCreate implements OnInit{
     this.errorService.clearError(this.errorService.category.api);
     this.clientRevenueService.builder.clientRevenueForm = this.clientRevenueService.builder.buildClientRevenueForm();
     this.clientRevenueService.coordinator.onInitForCreate().subscribe();
-      }
+  }
 }

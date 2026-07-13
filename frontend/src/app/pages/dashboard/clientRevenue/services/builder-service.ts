@@ -1,7 +1,7 @@
 import { computed, inject, Injectable, Signal, WritableSignal } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { ContractResponse, UpdateClientRevenue } from "../../../../models/site.models";
-import { ErrorService } from "../../../../helper/error-service";
+import { ErrorService } from "../../../../services/error-service";
 import { ActivatedRoute, Router } from "@angular/router";
 import { magicString } from "../../../../constants/magicString";
 import { ContractService } from "../../contracts/services/contract-service";

@@ -5,7 +5,7 @@ import { PATH } from '../../../../constants/path';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ContractService } from '../services/contract-service';
-import { ErrorService } from '../../../../helper/error-service';
+import { ErrorService } from '../../../../services/error-service';
 import { DESC_ACTION } from '../../../../constants/descAction';
 import { ClientRevenueService } from '../../clientRevenue/services/client-revenue';
 import { PrimeService } from '../../Prime/prime-service';
@@ -59,7 +59,7 @@ export class ContractDetail extends BaseDetail<ContractResponse> implements OnIn
     `/${PATH.dashboard}/${PATH.contract(id)}`
     );
 }
-  clientRevenueOnDelete(id: number, clientName: string): void{
+  /*clientRevenueOnDelete(id: number, clientName: string): void{
       this.clientRevenueService.action.onAction(
       this.clientRevenueService.api.deleteClientRevenue(id),
       DESC_ACTION.delete,
@@ -79,5 +79,5 @@ export class ContractDetail extends BaseDetail<ContractResponse> implements OnIn
       this.router,
       `/${PATH.dashboard}/${PATH.clientrevenues}`
       );
-    };
+    };*/
 }

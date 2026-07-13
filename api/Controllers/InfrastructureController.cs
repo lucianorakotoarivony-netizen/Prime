@@ -26,7 +26,7 @@ public abstract class InfrastructureController: ControllerBase
         string? userId = GetUserId();
         string? role = GetUserRole();
         if (!AbleToCallService(userId, role)) return Unauthorized(MybeautifullContractErrorMessages.GetOutOfMyApp);
-        T result = await serviceMethod(userId!, role!); //Normalement, on est safe si on arrive ici.
+        T result = await serviceMethod(userId!, role!); //Inutile de râler, ici on est safe donc ta gueule le compilateur
         return Ok(result);
     }
 

@@ -21,6 +21,9 @@ export class PrimeApiService extends Data{
         return this.http.patch<PrimeResponse>(`${this.apiUrl}/${PATH.prime(primeId)}`, dto)
     }
     deletePrime(primeId: number): Observable<void>{
-        return this.http.patch<void>(`${this.apiUrl}/${PATH.prime(primeId)}`, {})
+        return this.http.delete<void>(`${this.apiUrl}/${PATH.prime(primeId)}`, {})
+    }
+    restorePrime(primeId: number): Observable<void>{
+        return this.http.patch<void>(`${this.apiUrl}/${PATH.prime(primeId)}/${PATH.restore}`, {})
     }
 }

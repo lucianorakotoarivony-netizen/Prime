@@ -3,7 +3,7 @@ import { Router, RouterLink, RouterModule } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { PATH } from '../../../../constants/path';
 import { ContractService } from '../services/contract-service';
-import { ErrorService } from '../../../../helper/error-service';
+import { ErrorService } from '../../../../services/error-service';
 import { DESC_ACTION } from '../../../../constants/descAction';
 
 
@@ -16,7 +16,7 @@ import { DESC_ACTION } from '../../../../constants/descAction';
 export class ContractList implements OnInit{
   contractService: ContractService = inject(ContractService);
   router: Router = inject(Router);
-  errorService: ErrorService = inject(ErrorService); //Permettra de récupérer les erreurs que le template devra afficher
+  errorService: ErrorService = inject(ErrorService);
   
   
   ngOnInit(): void {
@@ -44,6 +44,5 @@ export class ContractList implements OnInit{
     this.router,
     `/${PATH.dashboard}/${PATH.contracts}`
     );
-    console.log(this.contractService.load.contractList())
   };
 }

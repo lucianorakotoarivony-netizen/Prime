@@ -128,14 +128,14 @@
                       @if(revenue.isActive){
                         <button 
                           class="action-icon-btn delete"
-                          (click)="clientRevenueOnDelete(revenue.id, revenue.clientName)"
+                          
                           title="Supprimer">
                           🗑️
                         </button>
                       }@else if(!revenue.isActive && clientRevenueService.userRole() === "MANAGER"){
                         <button 
                           class="action-icon-btn restore"
-                          (click)="clientRevenueOnRestore(revenue.id, revenue.clientName)"
+                          
                           title="Restaurer">
                           🔄
                         </button>

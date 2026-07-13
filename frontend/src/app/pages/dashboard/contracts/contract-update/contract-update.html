@@ -10,10 +10,10 @@
         <div class="card-body">
 
           <!-- ========== BANDEAU D'ERREUR ========== -->
-          @if (error.action.status()) {
+          @if (errorService.action.status()) {
             <div class="alert alert-danger d-flex align-items-center gap-2 mb-4" role="alert">
               <span>⚠️</span>
-              <span>{{ error.action.message() }}</span>
+              <span>{{ errorService.action.message() }}</span>
               <button
                 type="button"
                 class="btn-close ms-auto"

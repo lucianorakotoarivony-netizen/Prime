@@ -3,7 +3,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { UserRolePipe } from '../../../shared/user-role-pipe';
 import { Auth } from '../../../services/auth';
 import { USER_ROLE } from '../../../constants/user-role';
-import { ErrorService } from '../../../helper/error-service';
+import { ErrorService } from '../../../services/error-service';
 
 @Component({
   selector: 'app-register',

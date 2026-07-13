@@ -1,7 +1,7 @@
 import { Component, inject, signal, WritableSignal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Auth } from '../../services/auth';
-import { ErrorService } from '../../helper/error-service';
+import { ErrorService } from '../../services/error-service';
 import { AuthResponse } from '../../models/site.models';
 
 @Component({

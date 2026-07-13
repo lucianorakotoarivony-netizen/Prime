@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { ClientRevenueResponse, ContractResponse, CreateClientRevenue, PrimeResponse, UpdateClientRevenue } from "../../../../models/site.models";
-import { catchError, forkJoin, Observable, switchMap, tap, throwError } from "rxjs";
+import { catchError, forkJoin, map, Observable, switchMap, tap } from "rxjs";
 import { RollbackError } from "../../../../helper/rollback-error";
 import { CriticalError } from "../../../../helper/critical-error";
 import { magicString } from "../../../../constants/magicString";
@@ -33,15 +33,15 @@ export class ClientRevenueCoordinatorService extends BehindTheSceneCoordinatorSe
             },
             )
         )
-    }
+    };
 
     updateRevenueAndPrime(dto: UpdateClientRevenue, contractId: number, clientRevenueId: number, primeId: number): Observable<void>{
-            return this.api.updateClientRevenue(clientRevenueId, dto).pipe(
-                switchMap((): Observable<unknown> => this.updatePrime(primeId, contractId, clientRevenueId)),
-                switchMap((): Observable<void> => this.navigateToContract(contractId)),
-                catchError((err: unknown): Observable<never> => this.handleError(err)),
-            )
-        }
+        return this.api.updateClientRevenue(clientRevenueId, dto).pipe(
+            switchMap((): Observable<unknown> => this.updatePrime(primeId, contractId, clientRevenueId)),
+            switchMap((): Observable<void> => this.navigateToContract(contractId)),
+            catchError((err: unknown): Observable<never> => this.handleError(err)),
+        )
+    };
 
     onInitForCreate(): Observable<ContractResponse[]>{
         return this.contractApi.getContractList().pipe(
@@ -65,5 +65,16 @@ export class ClientRevenueCoordinatorService extends BehindTheSceneCoordinatorSe
             }),
             catchError((err: unknown): Observable<never> => this.handleError(err))
         )
-    }
+    };
+
+    onInitForList(): Observable<PrimeResponse[]>{
+        return this.primeApi.getPrimeList().pipe(
+            tap((data: PrimeResponse[]): void => this.primeLoad.primeList.set(data)),
+            catchError((err: unknown): Observable<never> => this.handleError(err)),
+        )
+    };
+
+    executeActionsVoid(reloadFn: () => void, path: string, ...actions: Observable<unknown>[]): Observable<void> {
+        return this.executeActions(reloadFn, path, ...actions).pipe(map((): undefined => void 0));
+    };
 }

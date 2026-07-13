@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, WritableSignal } from '@angular/core';
 import { environment } from '../../environments/environment';
-import { ErrorService } from '../helper/error-service';
+import { ErrorService } from './error-service';
 import { Observable } from 'rxjs';
 
 export abstract class Data {

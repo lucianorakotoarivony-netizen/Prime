@@ -1,7 +1,7 @@
 import { Observable } from "rxjs";
 import { Router } from "@angular/router";
 import { inject, Injectable } from "@angular/core";
-import { ErrorService } from "../../../../helper/error-service";
+import { ErrorService } from "../../../../services/error-service";
 
 @Injectable({
     providedIn: 'root',
