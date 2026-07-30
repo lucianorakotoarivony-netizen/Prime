@@ -7,6 +7,9 @@ import { ErrorMessage } from '../../../../constants/ErrorMessage';
 import { ErrorService } from '../../../../services/error-service';
 import { PrimeService } from '../../Prime/prime-service';
 import { ExtractorService } from '../../../../services/extractor-service';
+import { ContractService } from '../../contracts/services/contract-service';
+import { OnInitUpdateData } from '../../../../type/types';
+
 
 
 @Component({
@@ -18,6 +21,7 @@ import { ExtractorService } from '../../../../services/extractor-service';
 export class ClientRevenueUpdate implements OnInit{
   router = inject(Router);
   clientRevenueService: ClientRevenueService = inject(ClientRevenueService);
+  contractService: ContractService = inject(ContractService);
   clientRevenueId: WritableSignal<number | null> = signal<number | null>(null);
   primeService: PrimeService = inject(PrimeService);
   errorService: ErrorService = inject(ErrorService);
@@ -55,7 +59,9 @@ export class ClientRevenueUpdate implements OnInit{
                                 (p: PrimeResponse): boolean => p.clientRevenueId === clientRevenueId,
                                 this.errorService.category.update,
                                 ErrorMessage.nullOrUndefined);
-
+    console.log(clientRevenueId)
+    console.log(contractId);
+    console.log(primeId);
     this.clientRevenueService.coordinator.updateRevenueAndPrime(patchDto, contractId, clientRevenueId, primeId)
       .subscribe();
   }

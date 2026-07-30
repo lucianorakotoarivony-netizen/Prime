@@ -5,13 +5,7 @@ import { RollbackError } from "../../../../helper/rollback-error";
 import { CriticalError } from "../../../../helper/critical-error";
 import { magicString } from "../../../../constants/magicString";
 import { BehindTheSceneCoordinatorService } from "./behind-the-scene.coordinator-service";
-
-type OnInitUpdateData = {
-    contracts: ContractResponse[];
-    clientRevenue: ClientRevenueResponse;
-    clientRevenues: ClientRevenueResponse[];
-    primes: PrimeResponse[];
-};
+import { OnInitUpdateData } from "../../../../type/types";
 
 @Injectable({
     providedIn: "root"
@@ -59,7 +53,7 @@ export class ClientRevenueCoordinatorService extends BehindTheSceneCoordinatorSe
         }).pipe(
             tap((data: OnInitUpdateData) => {
                 this.contractLoad.contractList.set(data.contracts);
-                this.clientRevenuebuilder.patchForm(data.clientRevenue);
+                this.clientRevenueBuilder.patchForm(data.clientRevenue);
                 this.load.clientRevenueList.set(data.clientRevenues);
                 this.primeLoad.primeList.set(data.primes);
             }),
@@ -73,7 +67,12 @@ export class ClientRevenueCoordinatorService extends BehindTheSceneCoordinatorSe
             catchError((err: unknown): Observable<never> => this.handleError(err)),
         )
     };
-
+    
+    setValueInForm(): Observable<ContractResponse[]>{
+        return this.contractApi.getContractList().pipe(
+            catchError((err: unknown): Observable<never> => this.handleError(err)),
+        )
+    }
     executeActionsVoid(reloadFn: () => void, path: string, ...actions: Observable<unknown>[]): Observable<void> {
         return this.executeActions(reloadFn, path, ...actions).pipe(map((): undefined => void 0));
     };

@@ -9,7 +9,7 @@ namespace api.Services.ClientRevenueService;
 
 public partial class ClientRevenueService
 {
-    override public async Task<IQueryable<ClientRevenue>> Query(ApplicationDbContext context, string userId, string role)
+    override protected async Task<IQueryable<ClientRevenue>> Query(ApplicationDbContext context, string userId, string role)
     {
         IQueryable<ClientRevenue> query = context.ClientRevenues.Include(cr => cr.CreatedBy)
             .Include(cr => cr.Contract);
@@ -19,7 +19,7 @@ public partial class ClientRevenueService
         }
         return query;
     }
-    override public ClientRevenueResponseDto ToResponseDto(ClientRevenue clientRevenue)
+    override protected ClientRevenueResponseDto ToResponseDto(ClientRevenue clientRevenue)
     {
         return new ClientRevenueResponseDto
         {
@@ -32,14 +32,14 @@ public partial class ClientRevenueService
             CreatedBy = clientRevenue.CreatedBy?.UserName ?? "Inconnu"
         };
     }
-    override public void ApplyUpdate(ClientRevenue clientRevenue, UpdateClientRevenueDto dto)
+    override protected void ApplyUpdate(ClientRevenue clientRevenue, UpdateClientRevenueDto dto)
     {
         clientRevenue.ContractId = dto.ContractId ?? clientRevenue.ContractId;
         clientRevenue.CaHt = dto.CaHt ?? clientRevenue.CaHt;
         clientRevenue.CaWeb = dto.CaWeb ?? clientRevenue.CaWeb;
     }
 
-    override public void AbleToCreate(CreateClientRevenueDto dto)
+    override protected void AbleToCreate(CreateClientRevenueDto dto)
     {
         bool validCaHt = dto.CaHt >= 0;
         bool validCaWeb = dto.CaWeb >= 0;

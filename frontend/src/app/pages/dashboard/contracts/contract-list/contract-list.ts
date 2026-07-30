@@ -32,7 +32,6 @@ export class ContractList implements OnInit{
     this.router,
     `/${PATH.dashboard}/${PATH.contracts}`
     );
-    console.log(this.contractService.load.contractList());
   };
 
   onRestore(id: number, clientName: string): void{

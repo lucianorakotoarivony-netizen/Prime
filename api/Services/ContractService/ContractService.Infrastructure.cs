@@ -8,7 +8,7 @@ namespace api.Services.ContractService;
 
 public partial class ContractService
 {
-    override public ContractResponseDto ToResponseDto(Contract contract)
+    override protected ContractResponseDto ToResponseDto(Contract contract)
     {
         return new ContractResponseDto
         {
@@ -28,7 +28,7 @@ public partial class ContractService
         };
     }
 
-    override public async Task<IQueryable<Contract>> Query(ApplicationDbContext context, string userId, string role)
+    override protected async Task<IQueryable<Contract>> Query(ApplicationDbContext context, string userId, string role)
     {
         IQueryable<Contract> query = context.Contracts.Include(c => c.CreatedBy);
         if (role == UserRole.VENDOR)
@@ -38,7 +38,7 @@ public partial class ContractService
         return query;
     }
 
-    override public void ApplyUpdate(Contract contract, UpdateContractDto dto)
+    override protected void ApplyUpdate(Contract contract, UpdateContractDto dto)
     {
         contract.ClientName = dto.ClientName ?? contract.ClientName;
         contract.ContractDate = dto.ContractDate ?? contract.ContractDate;
@@ -52,11 +52,10 @@ public partial class ContractService
         contract.Cat2Rate = dto.Cat2Rate ?? contract.Cat2Rate;
     }
 
-    override public void AbleToCreate(CreateContractDto dto)
+    override protected void AbleToCreate(CreateContractDto dto)
     {
         bool thresholdValid = dto.Cat1Threshold1 < dto.Cat1Threshold2 && dto.Cat1Threshold2 < dto.Cat1Threshold3;
-        bool rateValid = dto.Cat1Rate1 >= 0 && dto.Cat1Rate2 > 0 && dto.Cat1Rate3 > 0 && dto.Cat1Rate4 > 0 && dto.Cat2Rate > 0;
-        
+        bool rateValid = dto.Cat1Rate1 >= 0 && dto.Cat1Rate2 > 0 && dto.Cat1Rate3 > 0 && dto.Cat1Rate4 > 0 && dto.Cat2Rate > 0;     
         if (!thresholdValid)
         {
             throw new InvalidOperationException(MybeautifullContractErrorMessages.InvalidThresholds);

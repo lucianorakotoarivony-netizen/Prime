@@ -6,11 +6,11 @@ using Microsoft.EntityFrameworkCore;
 namespace api.Services;
 public abstract partial class EntityService<TEntity, TResponse, TCreate, TUpdate>
 {
-    public abstract Task<IQueryable<TEntity>> Query(ApplicationDbContext context, string userId, string role);
-    public abstract void AbleToCreate(TCreate dto);
-    public abstract void ApplyUpdate(TEntity entity, TUpdate dto);
+    protected abstract Task<IQueryable<TEntity>> Query(ApplicationDbContext context, string userId, string role);
+    protected abstract void AbleToCreate(TCreate dto);
+    protected abstract void ApplyUpdate(TEntity entity, TUpdate dto);
     protected abstract TEntity CreatingEntity(TCreate dto, string createdBy);
-    public abstract TResponse ToResponseDto(TEntity entity);
+    protected abstract TResponse ToResponseDto(TEntity entity);
     private async Task ExecuteDeleteOrRestoreEntityAsync(int entityId, string userId, string role, bool statusIsActive)
     {
         await using ApplicationDbContext context = await dbFactory.CreateDbContextAsync();

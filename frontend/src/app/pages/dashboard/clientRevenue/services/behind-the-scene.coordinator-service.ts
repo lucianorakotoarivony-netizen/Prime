@@ -6,8 +6,6 @@ import { RollbackError } from "../../../../helper/rollback-error";
 import { ErrorMessage } from "../../../../constants/ErrorMessage";
 import { CriticalError } from "../../../../helper/critical-error";
 import { PATH } from "../../../../constants/path";
-import { Router } from "@angular/router";
-import { ErrorService } from "../../../../services/error-service";
 import { ClientRevenueLoadService } from "./load-service";
 import { ClientRevenueBuilderService } from "./builder-service";
 import { ContractLoadService } from "../../contracts/services/load-service";
@@ -15,6 +13,7 @@ import { ContractApiService } from "../../contracts/services/api-service";
 import { PrimeApiService } from "../../Prime/api-service";
 import { PrimeLoadService } from "../../Prime/load-service";
 import { WardrobeCoordinatorService } from "../../../../services/wardrobe.coordinator-service";
+import { ExtractorService } from "../../../../services/extractor-service";
 
 @Injectable({
     providedIn: 'root'
@@ -26,7 +25,8 @@ export abstract class BehindTheSceneCoordinatorService extends WardrobeCoordinat
     protected load: ClientRevenueLoadService = inject(ClientRevenueLoadService);
     protected contractLoad: ContractLoadService = inject(ContractLoadService);
     protected contractApi: ContractApiService = inject(ContractApiService);
-    protected clientRevenuebuilder: ClientRevenueBuilderService = inject(ClientRevenueBuilderService);
+    protected extractorService: ExtractorService = inject(ExtractorService);
+    protected clientRevenueBuilder: ClientRevenueBuilderService = inject(ClientRevenueBuilderService);
 
     protected createPrimeWithRollback(clientRevenue: ClientRevenueResponse, contractId: number): Observable<unknown>{
             return this.primeApi.createPrime({

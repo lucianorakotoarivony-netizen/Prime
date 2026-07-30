@@ -57,7 +57,7 @@ export class ClientRevenueList implements OnInit {
                               ErrorMessage.nullOrUndefined);
     this.clientRevenueService.action.onAction(
     this.clientRevenueService.api.restoreClientRevenue(id),
-    this.primeService.api.restorePrime(primeId!),
+    this.primeService.api.restorePrime(primeId),
     DESC_ACTION.restore,
     clientName,
     (): void => this.clientRevenueService.load.loadClientRevenueList(),

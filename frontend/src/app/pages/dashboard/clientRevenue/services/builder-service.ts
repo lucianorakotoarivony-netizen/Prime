@@ -5,6 +5,8 @@ import { ErrorService } from "../../../../services/error-service";
 import { ActivatedRoute, Router } from "@angular/router";
 import { magicString } from "../../../../constants/magicString";
 import { ContractService } from "../../contracts/services/contract-service";
+import { ExtractorService } from "../../../../services/extractor-service";
+import { ErrorMessage } from "../../../../constants/ErrorMessage";
 
 
 
@@ -14,16 +16,21 @@ import { ContractService } from "../../contracts/services/contract-service";
 export class ClientRevenueBuilderService{
     private fb = inject(FormBuilder);
     contractService: ContractService = inject(ContractService);
-    error: ErrorService = inject(ErrorService);
+    errorService: ErrorService = inject(ErrorService);
     router: Router = inject(Router);
     contractList: WritableSignal<ContractResponse[]> = this.contractService.load.contractList;
+    extractor: ExtractorService = inject(ExtractorService);
     clientNames: Signal<string[]> = computed((): string[] => this.getActiveContract().map(contract => contract.clientName));
     contractIds: Signal<number[]> = computed((): number[] => this.getActiveContract().map(contract => contract.id));
-    private getIdInUrl(): number | null{
+    private getRoute(): ActivatedRoute{
         let route: ActivatedRoute = this.router.routerState.root;
-        while (route.firstChild) {
+        while(route.firstChild){
             route = route.firstChild;
-            }
+        }
+        return route;
+    }
+    private getIdInUrl(): number | null {
+        const route: ActivatedRoute = this.getRoute();
         const id: string | null = route.snapshot.paramMap.get(magicString.id);
         if (id === null) return null;
         return Number(id);
@@ -55,7 +62,7 @@ export class ClientRevenueBuilderService{
                     });
 
                 },
-                error: (err: unknown): void => this.error.setError(this.error.category.api, err)
+                error: (err: unknown): void => this.errorService.setError(this.errorService.category.api, err)
             });
     }
     return form;
@@ -63,7 +70,7 @@ export class ClientRevenueBuilderService{
     clientRevenueForm: FormGroup = this.buildClientRevenueForm();
 
     getActiveContract(): ContractResponse[] {
-        return this.contractList().filter(c => c.isActive === true);
+        return this.contractList().filter((c: ContractResponse): boolean => c.isActive === true);
     }
 
     patchForm(clientRevenue: UpdateClientRevenue): void{
@@ -83,7 +90,7 @@ export class ClientRevenueBuilderService{
     };
 
     buildPatchDto(): UpdateClientRevenue{
-        const formValue: Record<keyof UpdateClientRevenue, string | number> = this.clientRevenueForm.getRawValue();
+        const formValue: Record<keyof UpdateClientRevenue, UpdateClientRevenue[keyof UpdateClientRevenue]> = this.clientRevenueForm.getRawValue();
         const dto: UpdateClientRevenue = {
         contractId: 0,
         caHt: 0,
@@ -96,7 +103,7 @@ export class ClientRevenueBuilderService{
             "caWeb"];
         for (const field of fields) {
             const value = formValue[field];
-            if (value !== undefined && value !== '' && value !== null) {
+            if (value !== undefined && value !== null) {
                 (dto as Record<keyof UpdateClientRevenue, string | number>)[field] = value;
             }
     };

@@ -2,13 +2,12 @@ import { Component, inject, OnInit } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { ClientRevenueService } from '../services/client-revenue';
-import { ClientRevenueResponse, ContractResponse, CreateClientRevenue } from '../../../../models/site.models';
+import { ContractResponse, CreateClientRevenue } from '../../../../models/site.models';
 import { ContractService } from '../../contracts/services/contract-service';
 import { ErrorService } from '../../../../services/error-service';
 import { ErrorMessage } from '../../../../constants/ErrorMessage';
 import { ExtractorService } from '../../../../services/extractor-service';
 import { CLIENT_REVENUE_FORM } from '../../../../constants/client-revenue.form';
-import { CONTRACT_FORM } from '../../../../constants/contract.form';
 
 @Component({
   selector: 'app-client-revenue-create',
@@ -47,13 +46,11 @@ export class ClientRevenueCreate implements OnInit{
                               this.errorService.category.create,
                               ErrorMessage.nullOrUndefined
                               );
-        
     const clientName: string = this.extractorService
                           .extractValueFromList
-                          <ContractResponse, typeof CLIENT_REVENUE_FORM.clientName>
                           (this.contractService.load.contractList(),
-                          CLIENT_REVENUE_FORM.clientName,
-                          (c: ContractResponse): boolean => c.id === contractId && c.isActive === true,
+                          "clientName",
+                          (c: ContractResponse): boolean => c.id === Number(contractId) && c.isActive === true,
                           this.errorService.category.create,
                           ErrorMessage.nullOrUndefined);
 
@@ -66,11 +63,10 @@ export class ClientRevenueCreate implements OnInit{
 
   onClientNameAssigned(): void {
     const clientName: string = this.extractorService
-                          .extractValueFromList
-                          <ContractResponse, typeof CLIENT_REVENUE_FORM.clientName>
-                          (this.contractService.load.contractList(),
-                          CLIENT_REVENUE_FORM.clientName,
-                          (c: ContractResponse): boolean => c.id === contractId && c.isActive === true,
+                          .extractFieldValueFromForm
+                          (this.clientRevenueService.builder.clientRevenueForm,
+                            this.clientRevenueService.load.clientRevenueList(),
+                            "clientName",
                           this.errorService.category.create,
                           ErrorMessage.nullOrUndefined);
 
