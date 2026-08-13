@@ -1,6 +1,7 @@
 
 using api.Constants;
 using api.Data;
+using FluentResults;
 using Microsoft.EntityFrameworkCore;
 
 namespace api.Services;
@@ -11,7 +12,7 @@ public abstract partial class EntityService<TEntity, TResponse, TCreate, TUpdate
     protected abstract void ApplyUpdate(TEntity entity, TUpdate dto);
     protected abstract TEntity CreatingEntity(TCreate dto, string createdBy);
     protected abstract TResponse ToResponseDto(TEntity entity);
-    private async Task ExecuteDeleteOrRestoreEntityAsync(int entityId, string userId, string role, bool statusIsActive)
+    private async Task<Result> ExecuteDeleteOrRestoreEntityAsync(int entityId, string userId, string role, bool statusIsActive)
     {
         await using ApplicationDbContext context = await dbFactory.CreateDbContextAsync();
         IQueryable<TEntity> query = await Query(context, userId, role);
@@ -20,7 +21,8 @@ public abstract partial class EntityService<TEntity, TResponse, TCreate, TUpdate
             .ExecuteUpdateAsync(setters => setters.SetProperty(e => e.IsActive, statusIsActive));
         if (rowsAffected == 0)
         {
-            throw new InvalidOperationException(MybeautifullContractErrorMessages.UnauthorizedOrNotFound);
+            return Result.Fail(MybeautifulErrorMessages.UnauthorizedOrNotFound);
         }
+        return Result.Ok();
     }
 }

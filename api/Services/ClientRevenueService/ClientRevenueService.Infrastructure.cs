@@ -45,7 +45,7 @@ public partial class ClientRevenueService
         bool validCaWeb = dto.CaWeb >= 0;
         if (!validCaHt || !validCaWeb)
         {
-            throw new InvalidOperationException(MybeautifullContractErrorMessages.InvalidCa);
+            throw new InvalidOperationException(MybeautifulErrorMessages.InvalidCa);
         }
     }
 

@@ -42,7 +42,7 @@ where TResponse: class, new()
         await using ApplicationDbContext context = await dbFactory.CreateDbContextAsync();
         IQueryable<TEntity> query = await Query(context, userId, role);
         TEntity? entity = await query.AsNoTracking().FirstOrDefaultAsync(e => e.Id == entityId)
-        ?? throw new InvalidOperationException(MybeautifullContractErrorMessages.UnauthorizedOrNotFound);
+        ?? throw new InvalidOperationException(MybeautifulErrorMessages.UnauthorizedOrNotFound);
         return ToResponseDto(entity);
     }
 
@@ -52,7 +52,7 @@ where TResponse: class, new()
         IQueryable<TEntity> query = await Query(context, userId, role);
         TEntity? entity = await query.FirstOrDefaultAsync(e => e.Id == entityId)
         ??
-        throw new InvalidOperationException(MybeautifullContractErrorMessages.UnauthorizedOrNotFound);
+        throw new InvalidOperationException(MybeautifulErrorMessages.UnauthorizedOrNotFound);
         ApplyUpdate(entity, dto);
         await context.SaveChangesAsync();
         return ToResponseDto(entity);

@@ -11,7 +11,7 @@ using api.Models.Dtos.Contract;
 using api.Models.Dtos.ClientRevenue;
 using api.Services.ClientRevenueService;
 using api.Services.Interfaces;
-using api.Models.Dtos.Prime;
+using api.Models.Dtos.Primes;
 using api.Services.PrimeService;
 
 WebApplicationBuilder? builder = WebApplication.CreateBuilder(args);
@@ -90,10 +90,16 @@ app.UseExceptionHandler(errorApp =>
 {
     errorApp.Run(async context =>
     {
-        context.Response.StatusCode = 500;
         context.Response.ContentType = "application/json";
 
         Exception? exception = context.Features.Get<Microsoft.AspNetCore.Diagnostics.IExceptionHandlerFeature>()?.Error;
+        context.Response.StatusCode = exception switch
+        {
+            UnauthorizedAccessException => StatusCodes.Status401Unauthorized,
+            InvalidOperationException => StatusCodes.Status400BadRequest,
+            KeyNotFoundException => StatusCodes.Status404NotFound,
+            _ => StatusCodes.Status500InternalServerError,
+        };
         string? message = exception?.Message ?? "Une erreur est survenue.";
 
         await context.Response.WriteAsync($"{{\"message\": \"{message}\"}}");

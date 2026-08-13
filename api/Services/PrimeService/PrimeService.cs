@@ -1,7 +1,7 @@
 
 using api.Constants;
 using api.Data;
-using api.Models.Dtos.Prime;
+using api.Models.Dtos.Primes;
 using api.Domain.Calculs;
 using Microsoft.EntityFrameworkCore;
 using api.Models.Entities.Primes;
@@ -15,17 +15,14 @@ public partial class PrimeService(IDbContextFactory<ApplicationDbContext> dbFact
     {
         await using ApplicationDbContext context = await _dbFactory.CreateDbContextAsync();
         Models.Entities.Contracts.Contract? modelContract =  await context.Contracts.AsNoTracking().FirstOrDefaultAsync(c => c.Id == dto.ContractId)
-        ?? throw new InvalidOperationException(MybeautifullContractErrorMessages.UnauthorizedOrNotFound);
+        ?? throw new InvalidOperationException(MybeautifulErrorMessages.UnauthorizedOrNotFound);
         Models.Entities.ClientRevenues.ClientRevenue? modelClientRevenue = await context.ClientRevenues.AsNoTracking().FirstOrDefaultAsync(cr => cr.Id == dto.ClientRevenueId)
-        ?? throw new InvalidOperationException(MybeautifullContractErrorMessages.UnauthorizedOrNotFound);
+        ?? throw new InvalidOperationException(MybeautifulErrorMessages.UnauthorizedOrNotFound);
         context.Attach(modelContract);
         context.Attach(modelClientRevenue);
         Contract contract = ContractToDomain(modelContract);
         ClientRevenue clientRevenue = ClientRevenueToDomain(modelClientRevenue);
-        Prime prime = CreatingEntity(dto, createdBy);
-        prime.PrimeCat1 = PrimeCalculator.primeCat1(clientRevenue, contract);
-        prime.PrimeCat2 = PrimeCalculator.primeCat2(clientRevenue, contract);
-        prime.TotalPrime = PrimeCalculator.totalPrime(clientRevenue, contract);
+        Prime prime = CreatingPrime(dto, contract, clientRevenue);
         context.Add(prime);
         await context.SaveChangesAsync();
         return ToResponseDto(prime);
@@ -36,11 +33,11 @@ public partial class PrimeService(IDbContextFactory<ApplicationDbContext> dbFact
         IQueryable<Prime> query = await Query(context, userId, role);
         Prime? entity = await query.FirstOrDefaultAsync(e => e.ClientRevenueId == dto.ClientRevenueId)
         ??
-        throw new InvalidOperationException(MybeautifullContractErrorMessages.UnauthorizedOrNotFound);
+        throw new InvalidOperationException(MybeautifulErrorMessages.UnauthorizedOrNotFound);
         Models.Entities.Contracts.Contract? modelContract = await context.Contracts.AsNoTracking().FirstOrDefaultAsync(c => c.Id == dto.ContractId)
-        ?? throw new InvalidOperationException(MybeautifullContractErrorMessages.UnauthorizedOrNotFound);
+        ?? throw new InvalidOperationException(MybeautifulErrorMessages.UnauthorizedOrNotFound);
         Models.Entities.ClientRevenues.ClientRevenue? modelClientRevenue = await context.ClientRevenues.AsNoTracking().FirstOrDefaultAsync(cr => cr.Id == dto.ClientRevenueId)
-        ?? throw new InvalidOperationException(MybeautifullContractErrorMessages.UnauthorizedOrNotFound);
+        ?? throw new InvalidOperationException(MybeautifulErrorMessages.UnauthorizedOrNotFound);
         Contract contract = ContractToDomain(modelContract);
         ClientRevenue clientRevenue = ClientRevenueToDomain(modelClientRevenue);
         entity.PrimeCat1 = PrimeCalculator.primeCat1(clientRevenue, contract);

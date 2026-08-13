@@ -8,7 +8,6 @@ import { ErrorService } from '../../../../services/error-service';
 import { PrimeService } from '../../Prime/prime-service';
 import { ExtractorService } from '../../../../services/extractor-service';
 import { ContractService } from '../../contracts/services/contract-service';
-import { OnInitUpdateData } from '../../../../type/types';
 
 
 
@@ -46,12 +45,13 @@ export class ClientRevenueUpdate implements OnInit{
 
     const clientRevenueId: number = this.clientRevenueId()!; // Id déjà validé dans le ngOnInit
 
-    const contractId: number = this.extractorService.extractValueFromList
-                                      (this.clientRevenueService.load.clientRevenueList(),
-                                      "id",
-                                      (cr: ClientRevenueResponse): boolean => cr.id === clientRevenueId && cr.isActive === true,
-                                      this.errorService.category.create,
-                                      ErrorMessage.nullOrUndefined);
+    const contractId: number = this.extractorService.extractFieldValueFromForm(
+      this.clientRevenueService.builder.clientRevenueForm,
+      this.clientRevenueService.load.clientRevenueList(),
+      "contractId",
+      this.errorService.category.update,
+      ErrorMessage.nullOrUndefined,
+    );
 
     const primeId: number = this.extractorService.extractValueFromList
                                 (this.primeService.load.primeList(),
@@ -59,9 +59,7 @@ export class ClientRevenueUpdate implements OnInit{
                                 (p: PrimeResponse): boolean => p.clientRevenueId === clientRevenueId,
                                 this.errorService.category.update,
                                 ErrorMessage.nullOrUndefined);
-    console.log(clientRevenueId)
     console.log(contractId);
-    console.log(primeId);
     this.clientRevenueService.coordinator.updateRevenueAndPrime(patchDto, contractId, clientRevenueId, primeId)
       .subscribe();
   }

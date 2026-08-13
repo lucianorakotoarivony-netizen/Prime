@@ -27,7 +27,7 @@
                 <select id="contractId" class="form-select" formControlName="contractId" (change)="onIdAssigned()">
                   <option value="" disabled selected>Sélectionnez un contrat</option>
                   @for(contractId of clientRevenueService.builder.contractIds(); track contractId) {
-                    <option [value]="contractId">{{ contractId }}</option>
+                    <option [ngValue]="contractId">{{ contractId }}</option>
                   }
                 </select>
               </div>
@@ -37,7 +37,7 @@
                 <select id="clientName" class="form-select" formControlName="clientName" (change)="onClientNameAssigned()">
                   <option value="" disabled selected>Sélectionnez un client</option>
                   @for(clientName of clientRevenueService.builder.clientNames(); track clientName) {
-                    <option [value]="clientName">{{ clientName }}</option>
+                    <option [ngValue]="clientName">{{ clientName }}</option>
                   }
                 </select>
               </div>

@@ -46,6 +46,7 @@ export class Auth {
   getToken(): string | null{
     return localStorage.getItem(JWT_TOKEN);
   }
+  
   logout(): void{
     localStorage.removeItem(JWT_TOKEN);
     this.isAuthenticated.set(false);

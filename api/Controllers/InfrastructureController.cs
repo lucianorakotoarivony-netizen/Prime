@@ -25,7 +25,7 @@ public abstract class InfrastructureController: ControllerBase
         if(!ModelState.IsValid) return BadRequest(ModelState);
         string? userId = GetUserId();
         string? role = GetUserRole();
-        if (!AbleToCallService(userId, role)) return Unauthorized(MybeautifullContractErrorMessages.GetOutOfMyApp);
+        if (!AbleToCallService(userId, role)) return Unauthorized(MybeautifulErrorMessages.GetOutOfMyApp);
         T result = await serviceMethod(userId!, role!); //Inutile de râler, ici on est safe donc ta gueule le compilateur
         return Ok(result);
     }
@@ -35,8 +35,8 @@ public abstract class InfrastructureController: ControllerBase
         if(!ModelState.IsValid) return BadRequest(ModelState);
         string? userId = GetUserId();
         string? role = GetUserRole();
-        if (!AbleToCallService(userId, role)) return Unauthorized(MybeautifullContractErrorMessages.GetOutOfMyApp);
-        if (adminOnly && !IsAdmin(role)) return Unauthorized(MybeautifullContractErrorMessages.YoungPadawan);
+        if (!AbleToCallService(userId, role)) return Unauthorized(MybeautifulErrorMessages.GetOutOfMyApp);
+        if (adminOnly && !IsAdmin(role)) return Unauthorized(MybeautifulErrorMessages.YoungPadawan);
         await serviceMethod(userId!, role!);
         return NoContent();
     }

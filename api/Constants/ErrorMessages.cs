@@ -1,6 +1,6 @@
 
 namespace api.Constants;
-public static class MybeautifullContractErrorMessages
+public static class MybeautifulErrorMessages
 {
     public const string InvalidThresholds =
         "Loin de moi l'idée de t'apprendre ton boulot mais, à mon avis, les seuils doivent être croissants.";

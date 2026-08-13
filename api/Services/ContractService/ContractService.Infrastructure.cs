@@ -58,11 +58,11 @@ public partial class ContractService
         bool rateValid = dto.Cat1Rate1 >= 0 && dto.Cat1Rate2 > 0 && dto.Cat1Rate3 > 0 && dto.Cat1Rate4 > 0 && dto.Cat2Rate > 0;     
         if (!thresholdValid)
         {
-            throw new InvalidOperationException(MybeautifullContractErrorMessages.InvalidThresholds);
+            throw new InvalidOperationException(MybeautifulErrorMessages.InvalidThresholds);
         }
         if (!rateValid)
         {
-            throw new InvalidOperationException(MybeautifullContractErrorMessages.InvalidRates);
+            throw new InvalidOperationException(MybeautifulErrorMessages.InvalidRates);
         }
     }
     override protected Contract CreatingEntity(CreateContractDto dto, string createdBy)

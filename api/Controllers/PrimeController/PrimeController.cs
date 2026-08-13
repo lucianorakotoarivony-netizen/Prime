@@ -1,5 +1,5 @@
 
-using api.Models.Dtos.Prime;
+using api.Models.Dtos.Primes;
 using api.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

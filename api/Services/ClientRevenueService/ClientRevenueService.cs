@@ -18,7 +18,7 @@ EntityService<ClientRevenue, ClientRevenueResponseDto, CreateClientRevenueDto, U
     {
         await using ApplicationDbContext context = await _dbFactory.CreateDbContextAsync();
         Contract? contract = await context.Contracts.FirstOrDefaultAsync(c => c.Id == dto.ContractId)
-            ?? throw new InvalidOperationException(MybeautifullContractErrorMessages.UnauthorizedOrNotFound);
+            ?? throw new InvalidOperationException(MybeautifulErrorMessages.UnauthorizedOrNotFound);
         ClientRevenue entity = CreatingEntity(dto, createdBy);
         entity.Contract = contract;
         context.Add(entity);

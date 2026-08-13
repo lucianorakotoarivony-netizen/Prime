@@ -1,6 +1,6 @@
 using api.Constants;
 using api.Data;
-using api.Models.Dtos.Prime;
+using api.Models.Dtos.Primes;
 using api.Models.Entities.Primes;
 using Microsoft.EntityFrameworkCore;
 using api.Domain.Calculs;
@@ -29,16 +29,17 @@ public partial class PrimeService
             TotalPrime = prime.TotalPrime,
         };
     }
-    override protected Prime CreatingEntity(CreatePrimeDto dto, string createdBy)
+
+    protected Prime CreatingPrime(CreatePrimeDto dto, Contract contract, ClientRevenue clientRevenue)
     {
         return new Prime
         {
             ClientRevenueId = dto.ClientRevenueId,
             ContractId = dto.ContractId,
-            PrimeCat1 = 0,
-            PrimeCat2 = 0,
+            PrimeCat1 = PrimeCalculator.primeCat1(clientRevenue, contract),
+            PrimeCat2 = PrimeCalculator.primeCat2(clientRevenue, contract),
             IsActive = true,
-            TotalPrime = 0
+            TotalPrime = PrimeCalculator.totalPrime(clientRevenue, contract)
         };
     }
 
@@ -52,7 +53,7 @@ public partial class PrimeService
 
     protected static Contract ContractToDomain (Models.Entities.Contracts.Contract modelContract)
     {
-        return new(
+        return new (
             modelContract.Cat1Threshold1,
             modelContract.Cat1Threshold2,
             modelContract.Cat1Threshold3,
@@ -69,6 +70,11 @@ public partial class PrimeService
     }
 
     override protected void ApplyUpdate(Prime entity, UpdatePrimeDto dto)
+    {
+        throw new NotImplementedException();
+    }
+
+    override protected Prime CreatingEntity(CreatePrimeDto dto, string createdBy)
     {
         throw new NotImplementedException();
     }

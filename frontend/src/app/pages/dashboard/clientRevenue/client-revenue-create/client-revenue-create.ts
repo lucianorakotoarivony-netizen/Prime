@@ -50,7 +50,7 @@ export class ClientRevenueCreate implements OnInit{
                           .extractValueFromList
                           (this.contractService.load.contractList(),
                           "clientName",
-                          (c: ContractResponse): boolean => c.id === Number(contractId) && c.isActive === true,
+                          (c: ContractResponse): boolean => c.id === contractId && c.isActive === true,
                           this.errorService.category.create,
                           ErrorMessage.nullOrUndefined);
 

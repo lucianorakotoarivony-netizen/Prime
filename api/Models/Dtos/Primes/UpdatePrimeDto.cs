@@ -1,6 +1,5 @@
-using System.ComponentModel.DataAnnotations;
 
-namespace api.Models.Dtos.Prime;
+namespace api.Models.Dtos.Primes;
 
 public class UpdatePrimeDto
 {

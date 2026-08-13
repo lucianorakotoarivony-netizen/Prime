@@ -34,7 +34,7 @@
                 <label for="contractId" class="form-label">Contrat (ID)</label>
                 <select id="contractId" class="form-select" formControlName="contractId">
                   @for(contractId of clientRevenueService.builder.contractIds(); track contractId) {
-                    <option [value]="contractId">{{ contractId }}</option>
+                    <option [ngValue]="contractId">{{ contractId }}</option>
                   }
                 </select>
               </div>
@@ -43,7 +43,7 @@
                 <label for="clientName" class="form-label">Client</label>
                 <select id="clientName" class="form-select" formControlName="clientName">
                   @for(clientName of clientRevenueService.builder.clientNames(); track clientName) {
-                    <option [value]="clientName">{{ clientName }}</option>
+                    <option [ngValue]="clientName">{{ clientName }}</option>
                   }
                 </select>
               </div>
